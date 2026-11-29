@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08060F">
+<meta name="robots" content="noindex">
+<title>Entra ya ⚡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#08060F;--red:#8B2CFF;--rose:#22E4FF;--gold:#C6FF3D;--white:#F6F4FF;--card:rgba(255,255,255,.04)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--white);font-family:Sora,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{min-height:100vh;min-height:100dvh}
+  .glow{position:fixed;inset:-20%;pointer-events:none;z-index:0;
+    background:radial-gradient(40% 30% at 80% 15%,rgba(139,44,255,.45),transparent 70%),
+               radial-gradient(35% 30% at 10% 55%,rgba(34,228,255,.28),transparent 70%),
+               radial-gradient(40% 30% at 70% 100%,rgba(139,44,255,.35),transparent 70%);
+    animation:breathe 7s ease-in-out infinite alternate}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+
+  main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:36px 22px 48px;display:flex;flex-direction:column;gap:26px}
+  .badge{align-self:center;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(198,255,61,.5);color:var(--gold);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .badge b{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.2s infinite}
+
+  main{text-align:left}
+  h1{text-align:center;font-family:"Archivo Black",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.86;font-size:clamp(46px,14vw,70px);letter-spacing:.005em}
+  h1 .script{display:block;font-family:Caveat,cursive;font-style:normal;font-weight:700;text-transform:none;font-size:.9em;line-height:1;transform:rotate(-3deg);color:var(--rose);margin:6px 0 2px;text-shadow:0 0 24px rgba(34,228,255,.55)}
+  h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--white)}
+  .lead{text-align:center;font-size:15px;line-height:1.55;color:rgba(246,244,255,.72)}
+  .lead strong{color:var(--gold);font-weight:800}
+
+  .steps{display:grid;gap:10px;counter-reset:s}
+  .s{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(6px);position:relative;overflow:hidden}
+  .s::before{counter-increment:s;content:"0" counter(s);font-family:"Archivo Black",Impact,sans-serif;font-size:44px;line-height:1;color:var(--red);text-shadow:0 0 18px rgba(139,44,255,.6)}
+  .s b{display:block;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+  .s span{display:block;font-size:13px;color:rgba(246,244,255,.6);margin-top:3px}
+  .s:nth-child(3){border-color:rgba(139,44,255,.55);background:linear-gradient(90deg,rgba(139,44,255,.18),rgba(255,255,255,.03))}
+
+  .alert{display:none;border-left:3px solid var(--gold);background:rgba(198,255,61,.1);color:var(--gold);padding:11px 14px;border-radius:8px;font-size:13px;font-weight:600;line-height:1.4}
+  .alert.show{display:block}
+
+  .cta{position:relative;display:block;text-align:center;text-decoration:none;color:var(--white);padding:22px 18px;border-radius:20px;
+    background:linear-gradient(120deg,var(--red),#5B3BFF 50%,var(--rose));background-size:200% 100%;
+    font-family:"Archivo Black",Impact,sans-serif;font-size:30px;letter-spacing:.08em;
+    box-shadow:0 18px 40px -12px rgba(139,44,255,.8),inset 0 1px 0 rgba(255,255,255,.25);animation:shift 4s ease infinite}
+  .cta::after{content:"";position:absolute;inset:-4px;border-radius:24px;border:2px solid var(--red);opacity:0;animation:ring 2s ease-out infinite}
+  .cta small{display:block;font-family:Sora,sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;opacity:.85;margin-top:2px}
+  .chrome{display:none;text-align:center;color:var(--rose);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+  .chrome.show{display:block}
+
+  .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,244,255,.4)}
+  .meta i{font-style:normal;color:var(--gold)}
+
+  @keyframes blink{50%{opacity:.25}}
+  @keyframes breathe{to{transform:scale(1.08) translateY(-2%)}}
+  @keyframes shift{50%{background-position:100% 0}}
+  @keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  main>*{animation:in .5s ease both}
+  main>*:nth-child(2){animation-delay:.07s}main>*:nth-child(3){animation-delay:.14s}main>*:nth-child(4){animation-delay:.21s}main>*:nth-child(5){animation-delay:.28s}main>*:nth-child(6){animation-delay:.35s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grain"></div>
+
+
+<main>
+  <div class="badge"><b></b>Grupo privado · +18</div>
+
+  <h1>Para <span class="out">entrar</span><span class="script">sigue los pasos</span>y atrévete</h1>
+
+  <p class="lead">Solo para los que se atreven. <strong>3 pasos</strong> y estás dentro.</p>
+
+  <div class="alert" id="inapp">⚠️ Estás dentro de una app. Haz los pasos 1 y 2 o el enlace no abrirá.</div>
+
+  <a class="cta" href="https://t.me/+b9pdzNlso_4wMjBh" rel="noopener">⚡ Entrar ahora<small>Al ingresar confirmas que eres mayor de 18</small></a>
+
+  <div class="steps">
+    <div class="s"><div><b>Dale a los 3 puntitos</b><span>Arriba a la derecha •••</span></div></div>
+    <div class="s"><div><b>Abrir en el navegador</b><span>Chrome o Safari, el que tengas</span></div></div>
+    <div class="s"><div><b>Ingresa</b><span>Toca el botón morado de arriba</span></div></div>
+  </div>
+
+  <a class="chrome" id="chrome" href="#">Abrir directo en Chrome</a>
+
+  <div class="meta"><span>Acceso <i>exclusivo</i></span><span>Telegram</span></div>
+</main>
+
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  if (!/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Line\/|Snapchat|Twitter/i.test(ua)) return;
+  document.getElementById("inapp").classList.add("show");
+  if (/Android/i.test(ua)) {
+    var c = document.getElementById("chrome");
+    c.href = "intent://" + location.host + location.pathname + location.search + "#Intent;scheme=https;package=com.android.chrome;end";
+    c.classList.add("show");
+  }
+})();
+</script>
+</body>
+</html>
